@@ -1,0 +1,27 @@
+{
+  "name": "MYM Quick-Links Portal",
+  "version": "1.0.0",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [{ "path": "bins/esp32.bin", "offset": 0 }]
+    },
+    {
+      "chipFamily": "ESP32-S2",
+      "parts": [{ "path": "bins/esp32s2.bin", "offset": 0 }]
+    },
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [{ "path": "bins/esp32s3.bin", "offset": 0 }]
+    },
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [{ "path": "bins/esp32c3.bin", "offset": 0 }]
+    },
+    {
+      "chipFamily": "ESP32-C6",
+      "parts": [{ "path": "bins/esp32c6.bin", "offset": 0 }]
+    }
+  ]
+}
