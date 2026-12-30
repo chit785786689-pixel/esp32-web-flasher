@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESP32 Multi-Model Web Flasher | MYM</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      --bg: #0b0e1c;
+      --card: #151a2e;
+      --text: #eef0ff;
+      --muted: #8a92b8;
+      --accent: #6a5bff;
+      --accent2: #3fb6ff;
+      --border: #232a4a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Myanmar", Roboto, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 24px;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.45);
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; line-height: 1.55; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    esp-web-install-button button {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #ffffff;
+      font-weight: 700;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .steps {
+      margin-top: 24px;
+      text-align: left;
+      background: var(--bg);
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .steps h3 { color: var(--text); font-size: 0.95rem; margin-bottom: 8px; }
+    .steps ol { padding-left: 18px; line-height: 1.75; }
+    .note {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: #fbbf24;
+    }
+    code { color: #eef0ff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ MYM ESP32 Web Flasher</h1>
+    <p class="subtitle">MYM Quick-Links Offline Portal + Chrome Helper Firmware ကို Chrome/Edge မှ ESP32 Model စုံအတွက် တိုက်ရိုက် Flash လုပ်နိုင်ပါသည်။</p>
+
+    <div class="chips">
+      <span class="chip">ESP32</span>
+      <span class="chip">ESP32-S2</span>
+      <span class="chip">ESP32-S3</span>
+      <span class="chip">ESP32-C3</span>
+      <span class="chip">ESP32-C6</span>
+    </div>
+
+    <esp-web-install-button manifest="manifest-quicklinks.json">
+      <button slot="activate">Connect &amp; Flash ESP32</button>
+      <span slot="unsupported">PC မှ Chrome သို့မဟုတ် Edge ကို သုံးပါ (Web Serial API လိုအပ်ပါသည်)။</span>
+      <span slot="not-allowed">HTTPS သို့မဟုတ် localhost မှာသာ အလုပ်လုပ်ပါသည်။</span>
+    </esp-web-install-button>
+
+    <div class="steps">
+      <h3>အသုံးပြုနည်း</h3>
+      <ol>
+        <li>ESP32 Board ကို USB ကြိုးဖြင့် PC တွင် ချိတ်ပါ။</li>
+        <li><strong>Connect &amp; Flash ESP32</strong> ကို နှိပ်ပြီး COM Port ကို ရွေးပါ။</li>
+        <li>Chip Model ကို အလိုအလျောက် စစ်ဆေးပြီး သက်ဆိုင်ရာ <code>.bin</code> ကို Flash လုပ်ပါမည်။</li>
+        <li>Connect မမိပါက <code>BOOT</code> ဖိထားပြီး <code>RESET</code> တစ်ချက်နှိပ်ပြီး ပြန်ချိတ်ပါ။</li>
+      </ol>
+    </div>
+    <p class="note">AP Wi-Fi: <code>MYM-QuickLinks</code> | Pass: <code>12345678</code> | Portal: <code>http://192.168.4.1/</code></p>
+  </div>
+</body>
+</html>
