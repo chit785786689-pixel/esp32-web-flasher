@@ -5,6 +5,18 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "firmware/**"
+      - ".github/workflows/build-firmware.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "firmware/**"
+      - ".github/workflows/build-firmware.yml"
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -19,18 +31,42 @@ jobs:
 
       - name: Configure ESP32 board manager and install core
         run: |
-          arduino-cli config init
+          arduino-cli config init --overwrite
           arduino-cli config set board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
           arduino-cli core update-index
           arduino-cli core install esp32:esp32
 
-      - name: Compile firmware
+      - name: Compile firmware for all ESP32 models
         run: |
-          mkdir -p build
-          arduino-cli compile --fqbn esp32:esp32:esp32 firmware/quicklinks_portal.ino --output-dir build
+          mkdir -p build bins
+          for chip in esp32 esp32s2 esp32s3 esp32c3 esp32c6; do
+            echo "::group::Building ${chip}"
+            arduino-cli compile \
+              --fqbn "esp32:esp32:${chip}" \
+              firmware/quicklinks_portal \
+              --output-dir "build/${chip}"
+            cp "build/${chip}/quicklinks_portal.ino.merged.bin" "bins/${chip}.bin"
+            echo "::endgroup::"
+          done
+          ls -lh bins/
 
       - name: Upload firmware artifacts
         uses: actions/upload-artifact@v4
         with:
           name: esp32-firmware
-          path: build/*.bin
+          path: bins/*.bin
+          if-no-files-found: error
+
+      - name: Commit built binaries to repository
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bins/*.bin
+          if git diff --cached --quiet; then
+            echo "No firmware binary changes to commit."
+          else
+            git commit -m "Update compiled ESP32 firmware binaries [skip ci]"
+            git push
+          fi
+
