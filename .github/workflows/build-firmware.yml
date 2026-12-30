@@ -3,36 +3,32 @@ name: Build ESP32 Firmware
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
-    paths:
-      - "firmware/**"
-      - ".github/workflows/build-firmware.yml"
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Arduino CLI
+      - name: Install Arduino CLI
         uses: arduino/setup-arduino-cli@v1
-        with:
-          version: latest
 
-      - name: Install ESP32 core
+      - name: Configure ESP32 board manager and install core
         run: |
           arduino-cli config init
-          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli config set board_manager.additional_urls https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
           arduino-cli core update-index
           arduino-cli core install esp32:esp32
 
       - name: Compile firmware
         run: |
-          mkdir -p build
-          arduino-cli compile --fqbn esp32:esp32:esp32 --output-dir build firmware/quicklinks_portal.ino
+          arduino-cli compile --fqbn esp32:esp32:esp32 firmware/quicklinks_portal.ino --output-dir build
 
-      - name: Upload firmware artifact
+      - name: Upload firmware artifacts
         uses: actions/upload-artifact@v4
         with:
           name: esp32-firmware
