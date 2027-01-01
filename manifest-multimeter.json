@@ -1,0 +1,11 @@
+{
+  "name": "MYM-PC ESP32-S3 Phone Repair Multimeter",
+  "version": "1.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [{ "path": "bins/esp32s3-multimeter.bin", "offset": 0 }]
+    }
+  ]
+}

@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p build bins
           for chip in esp32 esp32s2 esp32s3 esp32c3 esp32c6; do
-            echo "::group::Building ${chip}"
+            echo "::group::Building ${chip} (quicklinks_portal)"
             arduino-cli compile \
               --fqbn "esp32:esp32:${chip}" \
               firmware/quicklinks_portal \
@@ -48,6 +48,13 @@ jobs:
             cp "build/${chip}/quicklinks_portal.ino.merged.bin" "bins/${chip}.bin"
             echo "::endgroup::"
           done
+          echo "::group::Building esp32s3 (esp32s3_multimeter)"
+          arduino-cli compile \
+            --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc" \
+            firmware/esp32s3_multimeter \
+            --output-dir "build/esp32s3_multimeter"
+          cp "build/esp32s3_multimeter/esp32s3_multimeter.ino.merged.bin" "bins/esp32s3-multimeter.bin"
+          echo "::endgroup::"
           ls -lh bins/
 
       - name: Upload firmware artifacts
