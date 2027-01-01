@@ -196,31 +196,34 @@
       <p class="note">AP Wi-Fi: <code>MYM-QuickLinks</code> | Pass: <code>12345678</code> | Portal: <code>http://192.168.4.1/</code></p>
     </div>
 
-    <!-- PANEL 2: ESP32-S3 Phone Repair Multimeter -->
+    <!-- PANEL 2: ESP32-S3 Phone Repair Multimeter v2.0 (JTX A9 Pro) -->
     <div id="panel-multimeter" class="fw-panel">
       <div class="chips">
-        <span class="chip green">ESP32-S3 (USB CDC)</span>
-        <span class="chip green">Diode / Short</span>
-        <span class="chip green">DC 0–33V</span>
-        <span class="chip green">Ohm / Current</span>
+        <span class="chip green">v2.0 JTX A9 Pro</span>
+        <span class="chip green">100Hz Auto-Trigger</span>
+        <span class="chip green">INA226 / ADS1115</span>
+        <span class="chip green">Borneo/ZXW Overlay</span>
       </div>
 
       <esp-web-install-button class="btn-green-flash" manifest="manifest-multimeter.json">
-        <button slot="activate">⚡ Flash ESP32-S3 Multimeter</button>
+        <button slot="activate">⚡ Flash ESP32-S3 Multimeter v2.0</button>
         <span slot="unsupported">PC မှ Chrome သို့မဟုတ် Edge ကို သုံးပါ (Web Serial API လိုအပ်ပါသည်)။</span>
         <span slot="not-allowed">HTTPS သို့မဟုတ် localhost မှာသာ အလုပ်လုပ်ပါသည်။</span>
       </esp-web-install-button>
 
       <div class="steps">
-        <h3>ESP32-S3 Multimeter Flash &amp; ဆက်သွယ်ပုံ</h3>
+        <h3>ESP32-S3 Multimeter v2.0 Flash &amp; ဆက်သွယ်ပုံ</h3>
         <ol>
-          <li>ESP32-S3 ကို USB-C Data ကြိုးဖြင့် PC တွင် ချိတ်ပြီး <strong>Flash ESP32-S3 Multimeter</strong> ကို နှိပ်ပါ။</li>
-          <li>Flash ပြီးရင် Browser ကို ပိတ် (သို့ COM Port ဖြုတ်) ပြီး <strong>MYM-PC-ESP32-Multimeter.exe</strong> ကို ဖွင့်၍ Connect နှိပ်ပါ။</li>
-          <li>Pin ဆက်သွယ်ပုံ — <code>GPIO4</code>: Voltage (100kΩ/10kΩ) | <code>GPIO5</code>: Diode/Ω (3.3V→1kΩ→Probe→1kΩ→GPIO5) | <code>GPIO6</code>: Shunt (Optional) | <code>GND</code>: Black Probe။</li>
+          <li>ESP32-S3 ကို USB-C (2 ပေါက်ပါရင် <code>USB</code> ပေါက်) ချိတ်ပြီး <strong>Flash ESP32-S3 Multimeter v2.0</strong> ကို နှိပ်ပါ။</li>
+          <li>Flash ပြီးရင် Browser ပိတ် (သို့ Port ဖြုတ်) ပြီး <strong>MYM-PC-ESP32-Multimeter.exe v2.0</strong> ကို ဖွင့်၍ Connect နှိပ်ပါ။</li>
+          <li>Pins — <code>GPIO4</code>: Voltage (100kΩ/10kΩ) | <code>GPIO5</code>: Diode/Ω (3.3V→1kΩ/2.2kΩ→Probe→1kΩ→GPIO5) | <code>GPIO8/9</code>: Optional INA226 / ADS1115 (Auto-Detect!) | <code>GND</code>: Black Probe။</li>
         </ol>
       </div>
-      <a class="download-link" href="https://github.com/chit785786689-pixel/mym-pc-esp32-multimeter/raw/main/releases/MYM-PC-ESP32-Multimeter-v1.0-Windows.zip" target="_blank" rel="noopener">
-        ⬇ MYM-PC-ESP32-Multimeter v1.0 Windows App (.zip) ဒေါင်းလုဒ်ရယူရန်
+      <a class="download-link" href="https://github.com/chit785786689-pixel/mym-pc-esp32-multimeter/raw/main/releases/MYM-PC-ESP32-Multimeter.exe" target="_blank" rel="noopener">
+        ⬇ MYM-PC-ESP32-Multimeter.exe (v2.0 JTX A9 Edition — Direct EXE)
+      </a><br>
+      <a class="download-link" href="https://github.com/chit785786689-pixel/mym-pc-esp32-multimeter/raw/main/releases/MYM-PC-ESP32-Multimeter-v2.0-Windows.zip" target="_blank" rel="noopener">
+        📦 MYM-PC-ESP32-Multimeter-v2.0-Windows.zip (Full Package + Firmware + Guide)
       </a>
       <p class="note">⚠️ DC Low Voltage (0–33V) ဖုန်းဘက်ထရီ/ဘုတ် စစ်ရန်သာ သုံးပါ — 220V AC မီးလိုင်း လုံးဝ မတိုင်းပါနဲ့!</p>
     </div>

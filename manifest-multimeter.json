@@ -1,6 +1,6 @@
 {
-  "name": "MYM-PC ESP32-S3 Phone Repair Multimeter",
-  "version": "1.0.0",
+  "name": "MYM-PC ESP32-S3 Phone Repair Multimeter (JTX A9 Pro)",
+  "version": "2.0.0",
   "new_install_prompt_erase": true,
   "builds": [
     {
